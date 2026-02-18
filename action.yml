@@ -1,0 +1,24 @@
+name: 'Setup Firebase CLI'
+description: 'Installs the Firebase CLI via npm'
+
+inputs:
+  version:
+    description: 'Firebase CLI version to install (e.g. 13.0.0). Defaults to latest.'
+    required: false
+    default: 'latest'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install Firebase CLI
+      shell: bash
+      run: |
+        if [ "${{ inputs.version }}" = "latest" ]; then
+          npm install -g firebase-tools
+        else
+          npm install -g firebase-tools@${{ inputs.version }}
+        fi
+
+    - name: Verify installation
+      shell: bash
+      run: firebase --version
