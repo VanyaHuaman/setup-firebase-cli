@@ -13,7 +13,9 @@ runs:
     - name: Install Firebase CLI
       shell: bash
       run: |
-        if [ "${{ inputs.version }}" = "latest" ]; then
+        if command -v firebase &> /dev/null; then
+          echo "Firebase CLI already installed, skipping."
+        elif [ "${{ inputs.version }}" = "latest" ]; then
           npm install -g firebase-tools
         else
           npm install -g firebase-tools@${{ inputs.version }}
